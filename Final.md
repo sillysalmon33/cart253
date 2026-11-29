@@ -15,10 +15,19 @@ Konstantinos
 
 You wake up in a dark forest with no idea where you are. Meet other's and try to find a way out of the forest before you become lost forever.
 
+Use the WASD keys to move, (keep capslock off as the game is not designed to work with it)
+
+This Game is not made to work with integrated graphics, if you expereince lag try playing the game on a device with a dedicated graphics card
+
+![Forest1](/Images/Forest1.PNG)
+
+![Forest2](/Images/Forest2.PNG)
+
 ## Attribution
 
 > - This project uses [p5.js](https://p5js.org).
 > - SFXS from Pixaby(https://pixabay.com/sound-effects/search/pickup/) and myinstants(https://www.myinstants.com/en/index/ca/)
+> - Stock Images from Istock (https://www.istockphoto.com/)
 
 
 ## License
