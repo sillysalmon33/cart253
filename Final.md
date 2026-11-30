@@ -19,6 +19,7 @@ Use the WASD keys to move, (keep capslock off as the game is not designed to wor
 
 This Game is not made to work with integrated graphics, if you expereince lag try playing the game on a device with a dedicated graphics card
 
+$\color{red}{\text{This is red text}}$
 ![Forest1](/Images/Forest1.PNG)
 
 ![Forest2](/Images/Forest2.PNG)
