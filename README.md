@@ -11,8 +11,6 @@ This website will be used to showcase the work done in Pippin Barr's CART253 cla
 
 # [Final](Final.md)
 
-# [Oral](https://docs.google.com/presentation/d/1swnhMFmdC8qRS4M_zml19YBkotrTmZLYsqHWtn7PRhA/edit?usp=sharing)
-
 
 ## Links
 

@@ -14,6 +14,7 @@
 - [November 1 2026](#november-1-2026)
 - [November 16 2026](#november-16-2026)
 - [November 24 2026](#november-24-2026)
+- [December 1 2026](#december-1-2026)
 
 ## September 8th 2026
 
@@ -87,3 +88,17 @@ I finally realized you can close stuff in vs code this week also, so me complain
 I also tried to make the trees look nicer by making them all spawn a minimun distance apart but the code I found wouldnt work with my tree code so I'll either rewrite my code later of just not implament it if I cant figure out a way to fix it.
 
 ![Lag](/Images/lag.png)
+
+## December 1 2026
+
+WOW last journal entry 😔 cant belive my first semester is already ovev, it was pretty nice (up until finals but whatever), anyway...
+
+I finally got to making more of the art this week and started to actually really like it, up until then I wasnt 100% on how I felt about it until the npcs got added which I really like. The walking animation also helped since up until now I was starriing at a placeholder while working on it that didnt match the theme at all (it was funny tho). I know I said I would draw the npcs but I ended up using blender insead. The only reason I used it and not gimp or photoshop was becuase I'm not that good at them, but hey it worked out super well. 
+
+Now I just need to finish the bunker ending (which I'm working on right now) The game will probablt end with a jumpscare or a fake out jumpscare but I havent decided yet. After that I'll try to work on the other endings a bit more and maybe change the font used in them, add some music, I would love to make the music myself but it Would NOT be realistic to make a GOOD creepy song in under a week so unfortunatly it'll be from the internet. If I can come up with some dialogue I might also add some more NPCs or notes to add some lore, since currently their is none.
+
+I got to look at other people's stuff today which was cool everyone's stuff was great and helped make me a bit less stressed because I thought I was a bit behind and it was a bit too simple but now I'm (mostly) ok with where I'm at.
+
+Tree minimum spawning distance and lagging on laptops still remain unfixed unfortunatly 😔 because all my finals are due this week and I have to at least try to be smart with my time and those things got cut.
+
+![Creepy](/cart253/Images/NPC2.png)
