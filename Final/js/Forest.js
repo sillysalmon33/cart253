@@ -76,6 +76,8 @@ let StepMetal
 let PickUpA
 let GrassWalk = true
 let MetalWalk = false
+let Hit
+let HitTrigger = 0
 
 //trees
 let Trees = []
@@ -122,8 +124,9 @@ let SpawnL = {
     Size: 50
 }
 
+//other
 let fps
-
+let Wait = 0
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
@@ -154,21 +157,24 @@ async function setup() {
     PickUpA = await loadSound('assets/sounds/PickUpA.mp3')
     DoorOpen = await loadSound('assets/sounds/door_open.mp3')
     Step1 = await loadSound('assets/sounds/step1.mp3')
-    StepMetal = await loadSound('assets/sounds/step2.mp3')
-
+    StepMetal = await loadSound('assets/sounds/step3.mp3')
+    Hit = await loadSound('assets/sounds/hit.mp3')
+    //sets the first background
     CustomBackground = GrassI
+    //makes it to player images can be moved easier
     imageMode(CENTER);
     angleMode(DEGREES);
-
+    //sets walking frames for player
     WalkFrames[0] = WalkingI1
     WalkFrames[1] = WalkingI2
+    
 }
 /**
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 function draw() {
-    //loads a backupbackground, and the grass background tinted darker
-    background(2, 43, 14)
+    //loads a backupbackground that is set to whatever image the scene needs
+    background(0,0,0)
     push()
     tint(150)
     image(CustomBackground, 450, 450, 900, 900)
@@ -191,8 +197,9 @@ function draw() {
     for (let Tree of Trees) {
         PlaceTree(Tree)
     }
-
+    //all the menu screens
     TitleScreen()
+    //as long as the player isnt in a menu render the world
     if (Menu === 0) {
         Interact()
         SpawnStuff()
@@ -222,12 +229,12 @@ function draw() {
 
     push()
     fill(255, 255, 255)
-    text(`X: ${fps}, Y: ${P.Y}`, 20, 30)
+    text(`X: ${fps}, Y: ${Spawn}`, 20, 30)
     pop()
 
     push()
     fill(255, 255, 255)
-    text(`X: ${mouseX}, Y: ${Room}`, 20, 60)
+    text(`X: ${Wait}, Y: ${Room}`, 20, 60)
     pop()
 
     //if the game is laging tell the the player its lagging and how to fix it
@@ -392,8 +399,8 @@ function WalkingSoundAnimation() {
     if (WalkTimer >= WalkDelay && MetalWalk === true) {
         WalkTimer = 0
         CurrentFrame++
-        Step2.rate(random(0.9, 1.1))
-        Step2.play()
+        StepMetal.rate(random(0.9, 1.1))
+        StepMetal.play()
     }
     //resets everything if a key is not being pressed
     if (!keyIsPressed) {
@@ -582,7 +589,6 @@ function EscapeRoom() {
 function BunkerRoom() {
     //if the finished the dialogue where they find the bunker with the key let them into the bunker and plays a sound
     if (EnterBunker === true && Speaker === 0) {
-        Room = 3
         SpawnItem = false
         Spawn = false
         DoorOpenTrigger++
@@ -591,7 +597,9 @@ function BunkerRoom() {
     }
     if (DoorOpenTrigger === 1) {
         DoorOpen.play()
+        Room = 3
     }
+    //the first bunker room
     if (Room === 3) {
         CustomBackground = Bunker3
         TP++
@@ -606,13 +614,13 @@ function BunkerRoom() {
         P.X = constrain(P.X, 350, 500)
         P.Y = constrain(P.Y, 500, 850)
         pop()
-
+        //changes room and resets TP variable so the player can be teleported again
         if (P.Y < 580 && Room === 3) {
             Room = 4
             TP = 0
         }
     }
-
+    //the second bunker room
     if (Room === 4) {
         CustomBackground = Bunker4
         TP++
@@ -620,20 +628,21 @@ function BunkerRoom() {
         if (TP === 1 && Room === 4) {
             push()
             P.X = 450
-            P.Y = 650
+            P.Y = 750
             pop()
         }
         push()
         P.X = constrain(P.X, 350, 600)
         P.Y = constrain(P.Y, 200, 850)
         pop()
-
-        if (P.Y < 450 && Room === 4) {
+        //changes room and resets TP variable so the player can be teleported again
+        if (P.Y < 450) {
             Room = 5
             TP = 0
         }
 
     }
+    //Third bunker room
     if (Room === 5) {
         CustomBackground = Bunker5
         TP++
@@ -641,13 +650,18 @@ function BunkerRoom() {
         if (TP === 1) {
             push()
             P.X = 450
-            P.Y = 750
+            P.Y = 850
             pop()
         }
-        if (P.Y > 600) {
-
+        //when the player reaches the end play a sfx and set the menu to 3
+        if (P.Y < 600) {
+            HitTrigger++
         }
-
+        if (HitTrigger === 1) {
+            Hit.rate(0.8)
+            Hit.play()
+            Menu = 3
+        }
     }
 }
 
@@ -687,6 +701,7 @@ function mousePressed() {
 function TitleScreen() {
     //Title Screen
     if (Menu === 1) {
+        //top text
         push()
         fill(255, 255, 255)
         textSize(50)
@@ -694,6 +709,7 @@ function TitleScreen() {
         textFont(ITALIC)
         text("The Forest", 450, 50)
         pop()
+        //bottom text
         push()
         textSize(40)
         fill(255, 255, 255)
@@ -721,21 +737,34 @@ function TitleScreen() {
     }
     //Bunker ending
     if (Menu === 3) {
+        //constantly add 1 to wait
+        Wait++
+        //a black background
+        push()
+        fill(0,0,0,)
+        square(0,0,900)
+        pop()
+        //once a few seconds have passed display the text
+        if (Wait > 100) {
+        //top text
         push()
         textSize(50)
         textAlign(CENTER, CENTER)
         textFont(ITALIC)
         fill(255, 255, 255)
-        text("You Found Somthing You Wern't Supposed To", 450, 40)
+        text("You Found Somthing You Weren't Supposed To", 1, 80,900)
         pop()
+        //Bottom text
         push()
         textSize(40)
         fill(255, 255, 255)
-        text("You Open the door but before you can see what's inside you were knocked, were you wake up next... I can't tell you", 10, 200, 900)
+        text("After exploring the bunker you find a room with... somthing but before you can see what it is you were knocked, were you wake up next... I can't tell you", 10, 200, 900)
         pop()
+        } 
     }
     //Escape Ending
     if (Menu === 4) {
+        //top text
         push()
         textSize(50)
         textAlign(CENTER, CENTER)
@@ -743,6 +772,7 @@ function TitleScreen() {
         fill(255, 255, 255)
         text("You Finally Find The Way Out", 450, 40)
         pop()
+        //bottom text
         push()
         textSize(40)
         fill(255, 255, 255)
