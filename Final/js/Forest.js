@@ -155,7 +155,7 @@ async function setup() {
     DoorOpen = await loadSound('assets/sounds/door_open.mp3')
     Step1 = await loadSound('assets/sounds/step1.mp3')
     StepMetal = await loadSound('assets/sounds/step2.mp3')
-    Room = 3
+
     CustomBackground = GrassI
     imageMode(CENTER);
     angleMode(DEGREES);
@@ -222,7 +222,7 @@ function draw() {
 
     push()
     fill(255, 255, 255)
-    text(`X: ${P.X}, Y: ${P.Y}`, 20, 30)
+    text(`X: ${fps}, Y: ${P.Y}`, 20, 30)
     pop()
 
     push()
@@ -235,7 +235,7 @@ function draw() {
         push()
         textAlign(CENTER, CENTER)
         fill(255, 255, 255)
-        text("Your game is laging, this is probably because you are using integrated graphics, try to play this game on a device with a GPU. Sorry :(", 0, 20, 900)
+        text("Your game is laging, this is probably because your browser doesnt have graphics acceleration on. Go to settings and turn this on. Sorry :(", 0, 20, 900)
         pop()
     }
 
