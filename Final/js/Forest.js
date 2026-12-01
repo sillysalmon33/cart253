@@ -697,7 +697,7 @@ function TitleScreen() {
         push()
         textSize(40)
         fill(255, 255, 255)
-        text("You Wake up alone in the middle of a cold dark forest with no idea how you got there.\n\n Try to find your way out before somthing else finds you\n\n Press SPACE to continue and WASD to move", 10, 200, 900)
+        text("You Wake up alone in the middle of a cold dark forest with no idea how you got there.\n\n Try to find your way out before somthing else finds you\n\n Press SPACE to continue, WASD to move and Mouse to interact", 10, 200, 900)
         pop()
     }
     //changes to actuall game
