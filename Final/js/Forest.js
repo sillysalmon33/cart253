@@ -28,6 +28,7 @@ let EnterBunker = false
 
 //images and player location
 let PlayerA
+let CustomBackground
 let TreeI
 let GrassI
 let CristianI
@@ -71,7 +72,10 @@ let FootStepsMetalA
 let MusicA
 let DoorOpen
 let Step1
+let StepMetal
 let PickUpA
+let GrassWalk = true
+let MetalWalk = false
 
 //trees
 let Trees = []
@@ -150,8 +154,9 @@ async function setup() {
     PickUpA = await loadSound('assets/sounds/PickUpA.mp3')
     DoorOpen = await loadSound('assets/sounds/door_open.mp3')
     Step1 = await loadSound('assets/sounds/step1.mp3')
-
-
+    StepMetal = await loadSound('assets/sounds/step2.mp3')
+    Room = 3
+    CustomBackground = GrassI
     imageMode(CENTER);
     angleMode(DEGREES);
 
@@ -166,7 +171,7 @@ function draw() {
     background(2, 43, 14)
     push()
     tint(150)
-    image(GrassI, 450, 450, 900, 900)
+    image(CustomBackground, 450, 450, 900, 900)
     pop()
 
     //draws the Custom rooms under the player
@@ -217,7 +222,12 @@ function draw() {
 
     push()
     fill(255, 255, 255)
-    text(`X: ${Spawn}, Y: ${WalkTimer}`, 20, 30)
+    text(`X: ${P.X}, Y: ${P.Y}`, 20, 30)
+    pop()
+
+    push()
+    fill(255, 255, 255)
+    text(`X: ${mouseX}, Y: ${Room}`, 20, 60)
     pop()
 
     //if the game is laging tell the the player its lagging and how to fix it
@@ -370,11 +380,20 @@ function WalkingSoundAnimation() {
     if (Walking === true) {
         WalkTimer++
     }
-    if (WalkTimer >= WalkDelay) {
+    //plays grass walking sound and walking animation
+    if (WalkTimer >= WalkDelay && GrassWalk === true) {
         WalkTimer = 0
         CurrentFrame++
         Step1.rate(random(0.9, 1.1))
         Step1.play()
+    }
+
+    //plays Metal walking sound and walking animation
+    if (WalkTimer >= WalkDelay && MetalWalk === true) {
+        WalkTimer = 0
+        CurrentFrame++
+        Step2.rate(random(0.9, 1.1))
+        Step2.play()
     }
     //resets everything if a key is not being pressed
     if (!keyIsPressed) {
@@ -567,23 +586,67 @@ function BunkerRoom() {
         SpawnItem = false
         Spawn = false
         DoorOpenTrigger++
+        GrassWalk = false
+        MetalWalk = true
     }
     if (DoorOpenTrigger === 1) {
         DoorOpen.play()
     }
     if (Room === 3) {
+        CustomBackground = Bunker3
         TP++
         //teleport player to specific location and constrain movement so they cant teleport away
-        if (TP === 1) {
+        if (TP === 1 && Room === 3) {
             push()
-            P.X = 75
-            P.Y = 450
+            P.X = 450
+            P.Y = 750
             pop()
         }
         push()
-        P.X = constrain(P.X, 10, 800)
-        P.Y = constrain(P.Y, 10, 800)
+        P.X = constrain(P.X, 350, 500)
+        P.Y = constrain(P.Y, 500, 850)
         pop()
+
+        if (P.Y < 580 && Room === 3) {
+            Room = 4
+            TP = 0
+        }
+    }
+
+    if (Room === 4) {
+        CustomBackground = Bunker4
+        TP++
+        //teleport player to specific location and constrain movement so they cant teleport away
+        if (TP === 1 && Room === 4) {
+            push()
+            P.X = 450
+            P.Y = 650
+            pop()
+        }
+        push()
+        P.X = constrain(P.X, 350, 600)
+        P.Y = constrain(P.Y, 200, 850)
+        pop()
+
+        if (P.Y < 450 && Room === 4) {
+            Room = 5
+            TP = 0
+        }
+
+    }
+    if (Room === 5) {
+        CustomBackground = Bunker5
+        TP++
+        Room = 5
+        if (TP === 1) {
+            push()
+            P.X = 450
+            P.Y = 750
+            pop()
+        }
+        if (P.Y > 600) {
+
+        }
 
     }
 }
@@ -618,7 +681,7 @@ function mousePressed() {
 
 /*
                                               Screens
-
+ 
 */
 
 function TitleScreen() {
@@ -730,7 +793,7 @@ function CorrectWay() {
 
 /*
                                               Charecters and Items
-
+ 
 */
 
 //everytime the room changes has a random chance to spawn an item or NPC
@@ -836,7 +899,7 @@ function Interact() {
 
 /*
                                               Dialogue
-
+ 
 */
 //displays the dialogue for the little guy
 function LittleGuyDialogue() {
