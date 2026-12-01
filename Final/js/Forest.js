@@ -42,13 +42,18 @@ let CarI
 let RoadI
 let BunkerI
 let CurrentFrame = 0
-let WalkFrames = [1,2]
+let WalkFrames = [1, 2]
 let WalkDelay = 40
 let WalkTimer = 0
 let Walking = false
 let WalkingI1
 let WalkingI2
 let WalkI
+let Bunker1
+let Bunker2
+let Bunker3
+let Bunker4
+let Bunker5
 let P = {
     X: 400,
     Y: 400,
@@ -136,6 +141,11 @@ async function setup() {
     BunkerI = await loadImage('assets/images/bunker.png')
     WalkingI1 = await loadImage('assets/images/Pwalking1.png')
     WalkingI2 = await loadImage('assets/images/Pwalking3.png')
+    Bunker1 = await loadImage('assets/images/bunker1.jpeg')
+    Bunker2 = await loadImage('assets/images/bunker2.jpeg')
+    Bunker3 = await loadImage('assets/images/bunker3.jpg')
+    Bunker4 = await loadImage('assets/images/bunker4.jpg')
+    Bunker5 = await loadImage('assets/images/bunker5.jpg')
     HornA = await loadSound('assets/sounds/horn.mp3')
     PickUpA = await loadSound('assets/sounds/PickUpA.mp3')
     DoorOpen = await loadSound('assets/sounds/door_open.mp3')
@@ -158,7 +168,7 @@ function draw() {
     tint(150)
     image(GrassI, 450, 450, 900, 900)
     pop()
-    
+
     //draws the Custom rooms under the player
     if (Menu === 0) {
         RoadRoom()
@@ -201,7 +211,7 @@ function draw() {
         pop()
     }
 
-        //saves the fps
+    //saves the fps
     fps = frameRate()
 
 
@@ -333,13 +343,13 @@ function ChangeRoom() {
 function WalkingSoundAnimation() {
     //when the player moves add 1 to WalkTimer if it is less than WalkDelay do nothing, if it is play an sfx at a semi random pitch and add 1 to the currecnt frame to change the animation frame
     if (Walking === true) {
-    WalkTimer++
+        WalkTimer++
     }
     if (WalkTimer >= WalkDelay) {
-    WalkTimer = 0
-    CurrentFrame++
-    Step1.rate(random(0.9, 1.1))
-    Step1.play()
+        WalkTimer = 0
+        CurrentFrame++
+        Step1.rate(random(0.9, 1.1))
+        Step1.play()
     }
     //resets everything if a key is not being pressed
     if (!keyIsPressed) {
@@ -525,7 +535,7 @@ function EscapeRoom() {
     }
 }
 
-function BunkerRoom() {    
+function BunkerRoom() {
     //if the finished the dialogue where they find the bunker with the key let them into the bunker and plays a sound
     if (EnterBunker === true && Speaker === 0) {
         Room = 3
@@ -763,7 +773,7 @@ function Interact() {
     //Right note pickup
     if (PickUp === true && Spawn >= 9 && Spawn <= 12) {
         Speaker = 3
-    }   
+    }
     //Letter NPC
     if (PickUp === true && Spawn >= 17 && Spawn <= 23) {
         Speaker = 4
@@ -789,7 +799,7 @@ function Interact() {
     if (PickUp === true) {
         PickUpATrigger++
     }
-    if (!PickUp){
+    if (!PickUp) {
         PickUpATrigger = 0
     }
 
@@ -1017,7 +1027,7 @@ function Inventory() {
  */
 function DrawLittleGuy() {
     //makes the default location 0 ,0 to make it easier to move around later
-    translate(-250,-250)
+    translate(-250, -250)
     //main head
     push()
     fill(255, 255, 255)
