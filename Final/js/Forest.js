@@ -95,8 +95,8 @@ let DialogueIndex = 0
 let CurrentLine = false
 let LittleGuyText = ['Hmmm, it looks like your lost.', "I would help you but.", "...", "I dont feel like it."]
 let KeyText = ['You picked up a key, maybe it opens somthing (Press K to view item in inventory)']
-let NoteLeft = ['You Found the left side of a note (Press L to view Item in inventory)']
-let NoteRight = ['You Found the Right side of a note (Press L to view Item in inventory)']
+let NoteLeft = ['You Found the left side of a note (Press I to view Item in inventory)']
+let NoteRight = ['You Found the Right side of a note (Press I to view Item in inventory)']
 let BunkerClosed = ['You Found a locked bunker door, maybe you need a key to open it']
 let BunkerOpen = ['You unlocked the bunker door with the key and enter']
 let LetterNPCText = ["Oh hello, I don't believe I've seen you before", "You're lost you say", "I would help you but my memory isn't as strong as it used to be I think i'd just get you more lost", "But I think I lost a map a while ago", "If its somehow still around here its all yours"]
@@ -697,7 +697,7 @@ function TitleScreen() {
         push()
         textSize(40)
         fill(255, 255, 255)
-        text("You Wake up alone in the middle of a cold dark forest with no idea how you got there.\n\n Try to find your way out before somthing else finds you\n\n Press SPACE to continue", 10, 200, 900)
+        text("You Wake up alone in the middle of a cold dark forest with no idea how you got there.\n\n Try to find your way out before somthing else finds you\n\n Press SPACE to continue and WASD to move", 10, 200, 900)
         pop()
     }
     //changes to actuall game
@@ -1089,40 +1089,27 @@ function BunkerSpawn() {
 }
 //lets the player see the items in their inventory
 function Inventory() {
-    //lets the player see the key
-    if (keyIsDown("k") === true && KeyInv === true) {
-        push()
-        image(BunkerI, 450, 400, 200, 200)
-        pop()
-    }
     //lets the player see left note
-    if (keyIsDown("l") === true && LetterLInv === true) {
+    if (keyIsDown("i") === true && LetterLInv === true) {
         push()
         image(PaperLI, 450, 400, 200, 200)
         pop()
     }
     //lets the player see the Right note
-    if (keyIsDown("l") === true && LetterRInv === true) {
+    if (keyIsDown("i") === true && LetterRInv === true) {
         push()
         image(PaperRI, 450, 400, 200, 200)
         pop()
     }
 
-    //CAPS lock section
-    //lets the player see the key
-    if (keyIsDown("K") === true && KeyInv === true) {
-        push()
-        image(BunkerI, 450, 400, 200, 200)
-        pop()
-    }
     //lets the player see left note
-    if (keyIsDown("L") === true && LetterLInv === true) {
+    if (keyIsDown("I") === true && LetterLInv === true) {
         push()
         image(PaperLI, 450, 400, 200, 200)
         pop()
     }
     //lets the player see the Right note
-    if (keyIsDown("L") === true && LetterRInv === true) {
+    if (keyIsDown("I") === true && LetterRInv === true) {
         push()
         image(PaperRI, 450, 400, 200, 200)
         pop()

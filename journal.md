@@ -101,4 +101,6 @@ I got to look at other people's stuff today which was cool everyone's stuff was 
 
 Tree minimum spawning distance and lagging on laptops still remain unfixed unfortunatly 😔 because all my finals are due this week and I have to at least try to be smart with my time and those things got cut.
 
+UPDATE: I FINALLY FIXED THE LAG!!! It was literally just becasue graphics acceleration on chrome was off and nothing else I did nothing wrong it was all google's fault.
+
 ![Creepy](/cart253/Images/NPC2.png)
