@@ -296,16 +296,41 @@ function ChangeDirection() {
         P.R = 45
         pop()
     }
-    else if (keyIsDown("w")) {
+
+    //CAPS lock section
+
+    if (keyIsDown("W") === true && keyIsDown("A") === true) {
+        push()
+        P.R = 315
+        pop()
+    }
+    else if (keyIsDown("S") === true && keyIsDown("A") === true) {
+        push()
+        P.R = 225
+        pop()
+    }
+
+    else if (keyIsDown("S") === true && keyIsDown("D") === true) {
+        push()
+        P.R = 135
+        pop()
+    }
+    else if (keyIsDown("W") === true && keyIsDown("D") === true) {
+        push()
+        P.R = 45
+        pop()
+    }
+
+    else if (keyIsDown("w") || keyIsDown("W")) {
         P.R = 0
     }
-    else if (keyIsDown("d")) {
+    else if (keyIsDown("d") || keyIsDown("D")) {
         P.R = 90
     }
-    else if (keyIsDown("s")) {
+    else if (keyIsDown("s") || keyIsDown("S")) {
         P.R = 180
     }
-    else if (keyIsDown("a")) {
+    else if (keyIsDown("a") || keyIsDown("A")) {
         P.R = 270
     }
     //the default rotation
@@ -357,7 +382,7 @@ function WalkingSoundAnimation() {
         WalkTimer = 0
         CurrentFrame = 0
     }
-    //so the currentframe doesnt call a frame that doesnt exist
+    //so currentframe doesnt call a frame that doesnt exist
     if (CurrentFrame >= WalkFrames.length) {
         CurrentFrame = 0
     }
@@ -1015,6 +1040,26 @@ function Inventory() {
     }
     //lets the player see the Right note
     if (keyIsDown("l") === true && LetterRInv === true) {
+        push()
+        image(PaperRI, 450, 400, 200, 200)
+        pop()
+    }
+
+    //CAPS lock section
+    //lets the player see the key
+    if (keyIsDown("K") === true && KeyInv === true) {
+        push()
+        image(BunkerI, 450, 400, 200, 200)
+        pop()
+    }
+    //lets the player see left note
+    if (keyIsDown("L") === true && LetterLInv === true) {
+        push()
+        image(PaperLI, 450, 400, 200, 200)
+        pop()
+    }
+    //lets the player see the Right note
+    if (keyIsDown("L") === true && LetterRInv === true) {
         push()
         image(PaperRI, 450, 400, 200, 200)
         pop()

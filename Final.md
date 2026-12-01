@@ -15,7 +15,7 @@ Konstantinos
 
 You wake up in a dark forest with no idea where you are. Meet other's and try to find a way out of the forest before you become lost forever.
 
-Use the WASD keys to move, keep capslock off as the game is not designed to work with it
+Use the WASD keys to move, this game should still work with caps lock but turn it off to be safe
 
 This Game is not made to work with integrated graphics, if you expereince lag try playing the game on a device with a dedicated graphics card
 
