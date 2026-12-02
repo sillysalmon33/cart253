@@ -93,7 +93,7 @@ I also tried to make the trees look nicer by making them all spawn a minimun dis
 
 WOW last journal entry 😔 cant belive my first semester is already ovev, it was pretty nice (up until finals but whatever), anyway...
 
-I finally got to making more of the art this week and started to actually really like it, up until then I wasnt 100% on how I felt about it until the npcs got added which I really like. The walking animation also helped since up until now I was starriing at a placeholder while working on it that didnt match the theme at all (it was funny tho). I know I said I would draw the npcs but I ended up using blender insead. The only reason I used it and not gimp or photoshop was becuase I'm not that good at them, but hey it worked out super well. 
+I finally got to making more of the art this week and started to actually really like it, up until then I wasnt 100% on how I felt about it until the npcs got added which I really like. The walking animation also helped since up until now I was starting at a placeholder while working on it that didnt match the theme at all (it was funny tho). I know I said I would draw the npcs but I ended up using blender insead. The only reason I used it and not gimp or photoshop was because I'm not that good at them, but hey it worked out super well. The player I made I also really love, I made the animation with an array that loops which makes it super easy to modify and add stuff to it, plus the footsteps are aligned with the sounds which was a super nice suprise.
 
 Now I just need to finish the bunker ending (which I'm working on right now) The game will probablt end with a jumpscare or a fake out jumpscare but I havent decided yet. After that I'll try to work on the other endings a bit more and maybe change the font used in them, add some music, I would love to make the music myself but it Would NOT be realistic to make a GOOD creepy song in under a week so unfortunatly it'll be from the internet. If I can come up with some dialogue I might also add some more NPCs or notes to add some lore, since currently their is none.
 
@@ -101,6 +101,10 @@ I got to look at other people's stuff today which was cool everyone's stuff was 
 
 Tree minimum spawning distance and lagging on laptops still remain unfixed unfortunatly 😔 because all my finals are due this week and I have to at least try to be smart with my time and those things got cut.
 
-UPDATE: I FINALLY FIXED THE LAG!!! It was literally just becasue graphics acceleration on chrome was off and nothing else I did nothing wrong it was all google's fault.
+UPDATE: I FINALLY FIXED THE LAG!!! It was literally just because graphics acceleration on chrome was off and nothing else I did nothing wrong it was all google's fault!!!
 
-![Creepy](/cart253/Images/NPC2.png)
+I probably spent more time procrastenating about the presentation than working on the project for the second half of the week, I honestly didnt really know what to talk about until like the night before. But seeing everyone's stuff was super fun 
+
+
+
+![Creepy](/Images/NPC2.png)
