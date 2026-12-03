@@ -32,6 +32,8 @@ HAVE FUN!!! 😊
 > - This project uses [p5.js](https://p5js.org).
 > - SFXS from Pixaby(https://pixabay.com/sound-effects/search/pickup/) and myinstants(https://www.myinstants.com/en/index/ca/)
 > - Stock Images from Istock (https://www.istockphoto.com/)
+> - Forest song "Wolf" from "DarkWood" by "Artur Kordas" (https://www.youtube.com/watch?v=bbJcJ4gdo9I&list=PL3razPeFMYmf5E3Cc-Yg2TKcIZkqzniGI&index=2)
+> - Bunker Song "Combing Town West" from "Silent Hill 2" by "Akira Yamaoka" (https://www.youtube.com/watch?v=64sbV_z9NEw)
 
 
 ## License

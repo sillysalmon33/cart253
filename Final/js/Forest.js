@@ -78,6 +78,10 @@ let GrassWalk = true
 let MetalWalk = false
 let Hit
 let HitTrigger = 0
+let ForestM
+let BunkerM
+let ForestMTrigger = 0
+let BunkerMTrigger = 0
 
 //trees
 let Trees = []
@@ -127,6 +131,7 @@ let SpawnL = {
 //other
 let fps
 let Wait = 0
+let MoveSpeed = 1.5
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
@@ -159,6 +164,10 @@ async function setup() {
     Step1 = await loadSound('assets/sounds/step1.mp3')
     StepMetal = await loadSound('assets/sounds/step3.mp3')
     Hit = await loadSound('assets/sounds/hit.mp3')
+    ForestM = await loadSound('assets/sounds/forest_music.mp3')
+    BunkerM = await loadSound('assets/sounds/bunker_music.mp3')
+
+
     //sets the first background
     CustomBackground = GrassI
     //makes it to player images can be moved easier
@@ -207,6 +216,7 @@ function draw() {
         SpawnStuff()
         ChangeDirection()
         ChangeRoom()
+        Music()
         LeftPaperDialigue()
         RightPaperDialigue()
         LetterNPCDialogue()
@@ -224,14 +234,13 @@ function draw() {
         image(Vignette, 0, 0, 9000, 1800)
         pop()
     }
-
     //saves the fps
     fps = frameRate()
 
 
     push()
     fill(255, 255, 255)
-    text(`X: ${fps}, Y: ${Spawn}`, 20, 30)
+    text(`X: ${ForestMTrigger}, Y: ${Spawn}`, 20, 30)
     pop()
 
     push()
@@ -246,11 +255,6 @@ function draw() {
         fill(255, 255, 255)
         text("Your game is laging, this is probably because your browser doesnt have graphics acceleration on. Go to settings and turn this on. Sorry :(", 0, 20, 900)
         pop()
-    }
-
-    //if the user goes through more rooms than the max number of rooms they enter the lose room
-    if (Lost > MaxLost) {
-        Room = 1
     }
 }
 
@@ -272,22 +276,26 @@ function DrawPlayer(P) {
 
 }
 
+/*
+                                                            Player + muscic/sounds
+*/
+
 //allows the user to move via wasd
 function MovePlayer(P) {
     if (keyIsDown("a") === true || keyIsDown("A") === true) {
-        P.X -= 1.5
+        P.X -= MoveSpeed
         Walking = true
     }
     if (keyIsDown("d") === true || keyIsDown("D") === true) {
-        P.X += 1.5
+        P.X += MoveSpeed
         Walking = true
     }
     if (keyIsDown("w") === true || keyIsDown("W") === true) {
-        P.Y -= 1.5
+        P.Y -= MoveSpeed
         Walking = true
     }
     if (keyIsDown("s") === true || keyIsDown("S") === true) {
-        P.Y += 1.5
+        P.Y += MoveSpeed
         Walking = true
     }
 }
@@ -415,6 +423,26 @@ function WalkingSoundAnimation() {
         CurrentFrame = 0
     }
 }
+//players music
+function Music() {
+    //when the player exits the menu add 1 to a trigger
+    if (Menu === 0) {
+        ForestMTrigger++
+    }
+    //if the player enters the bunker add 1 to a trigger
+    if (EnterBunker === true) {
+        BunkerMTrigger++
+    }
+    //when the forestM trigger is 1 and the player hasnt entered the bunker play the forest sound
+    if (ForestMTrigger === 1 && BunkerMTrigger === 0) {
+        ForestM.play()
+    }
+        //when the BunkerM trigger is 1 play the bunker sound and stop the forest song
+        if (BunkerMTrigger === 1) {
+        BunkerM.play()
+        ForestM.stop()
+    }
+}
 
 /*
                                     Random trees for Forest
@@ -503,6 +531,10 @@ function PermRemoveTrees() {
 */
 //if the user  goes through more rooms than the max number of rooms they enter the road and get run over
 function RoadRoom() {
+    //if the user goes through more rooms than the max number of rooms they enter the lose room
+    if (Lost > MaxLost) {
+        Room = 1
+    }
     if (Room === 1) {
         SpawnItem = false
         Spawn = false
@@ -589,13 +621,14 @@ function EscapeRoom() {
 }
 
 function BunkerRoom() {
-    //if the finished the dialogue where they find the bunker with the key let them into the bunker and plays a sound
+    //if the finished the dialogue where they find the bunker with the key let them into the bunker and plays a sound adn slows the player
     if (EnterBunker === true && Speaker === 0) {
         SpawnItem = false
         Spawn = false
         DoorOpenTrigger++
         GrassWalk = false
         MetalWalk = true
+        MoveSpeed = 0.7
     }
     if (DoorOpenTrigger === 1) {
         DoorOpen.play()
