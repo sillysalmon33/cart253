@@ -10,6 +10,7 @@ Also hides overflow.
 **********************************************/
 
 body {
+  font-family: "Special Elite", Courier, monospace;
  background-color: black;
   padding: 0;
   margin: 0;
@@ -24,5 +25,5 @@ body {
 color: white;
 text-align: center;
 font-style: italic;
-padding-top: 25px;
+padding-top: 30px;
 }

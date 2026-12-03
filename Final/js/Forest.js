@@ -108,7 +108,7 @@ let BunkerrNPCText = ["Your lost you say", "...", "Sorry kid can't help you ther
 let PickUp = false
 let Car = {
     X: 500,
-    Y: 1
+    Y: 1,
 }
 let Spawn = 0
 let SpawnItem = false
@@ -167,6 +167,8 @@ async function setup() {
     //sets walking frames for player
     WalkFrames[0] = WalkingI1
     WalkFrames[1] = WalkingI2
+    //makes everything use a font imported from google font
+    textFont("Special Elite")
     
 }
 /**
@@ -265,7 +267,7 @@ function DrawPlayer(P) {
     imageMode(CENTER);
     rotate(P.R)
     //uses an array with multiple images that goes up and loops everytime the player walk
-    image(WalkFrames[CurrentFrame], 0, 0, 150, 100)
+    image(WalkFrames[CurrentFrame], 0, 0, 150,100)
     pop()
 
 }
@@ -706,7 +708,7 @@ function TitleScreen() {
         fill(255, 255, 255)
         textSize(50)
         textAlign(CENTER, CENTER)
-        textFont(ITALIC)
+        textFont("Special Elite")
         text("The Forest", 450, 50)
         pop()
         //bottom text
@@ -725,7 +727,7 @@ function TitleScreen() {
         push()
         textSize(50)
         textAlign(CENTER, CENTER)
-        textFont(ITALIC)
+        textFont("Special Elite")
         fill(173, 28, 17)
         text("You Were Run Over", 450, 40)
         pop()
@@ -750,7 +752,7 @@ function TitleScreen() {
         push()
         textSize(50)
         textAlign(CENTER, CENTER)
-        textFont(ITALIC)
+        textFont("Special Elite")
         fill(255, 255, 255)
         text("You Found Somthing You Weren't Supposed To", 1, 80,900)
         pop()
@@ -768,7 +770,7 @@ function TitleScreen() {
         push()
         textSize(50)
         textAlign(CENTER, CENTER)
-        textFont(ITALIC)
+        textFont("Special Elite")
         fill(255, 255, 255)
         text("You Finally Find The Way Out", 450, 40)
         pop()
@@ -970,7 +972,7 @@ function LeftPaperDialigue() {
         pop()
         //Dialogue Box
         push()
-        rect(350, 450, 200, 130, 25)
+        rect(350, 450, 200, 160, 25)
         pop()
         //Dialogue
         push()
@@ -995,7 +997,7 @@ function RightPaperDialigue() {
         pop()
         //Dialogue Box
         push()
-        rect(350, 450, 200, 130, 25)
+        rect(350, 450, 200, 160, 25)
         pop()
         //Dialogue
         push()
@@ -1020,7 +1022,7 @@ function LetterNPCDialogue() {
         pop()
         //Dialogue Box
         push()
-        rect(350, 450, 200, 150, 25)
+        rect(350, 450, 200, 175, 25)
         pop()
         //Dialogue
         push()
@@ -1045,7 +1047,7 @@ function BunkerNPC() {
         pop()
         //Dialogue Box
         push()
-        rect(350, 450, 200, 130, 25)
+        rect(350, 450, 200, 160, 25)
         pop()
         //Dialogue
         push()
@@ -1070,7 +1072,7 @@ function KeyDialogue() {
         pop()
         //Dialogue Box
         push()
-        rect(350, 450, 200, 140, 25)
+        rect(350, 450, 200, 160, 25)
         pop()
         //Dialogue
         push()
@@ -1091,7 +1093,7 @@ function BunkerSpawn() {
         pop()
         //Dialogue Box
         push()
-        rect(350, 450, 200, 130, 25)
+        rect(350, 450, 200, 160, 25)
         pop()
         //Dialogue
         push()
@@ -1108,7 +1110,7 @@ function BunkerSpawn() {
         pop()
         //Dialogue Box
         push()
-        rect(350, 450, 200, 130, 25)
+        rect(350, 450, 200, 160, 25)
         pop()
         //Dialogue
         push()
