@@ -134,7 +134,7 @@ let Wait = 0
 let MoveSpeed = 1.5
 
 /**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
+ * creates a canvas and loads images and sounds
 */
 async function setup() {
     createCanvas(900, 900)
@@ -181,10 +181,9 @@ async function setup() {
     
 }
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * loads a background set tp whatever custombaclground is and tints it to be darker
 */
 function draw() {
-    //loads a backupbackground that is set to whatever image the scene needs
     background(0,0,0)
     push()
     tint(150)
@@ -234,20 +233,9 @@ function draw() {
         image(Vignette, 0, 0, 9000, 1800)
         pop()
     }
+    Room = 2
     //saves the fps
     fps = frameRate()
-
-
-    push()
-    fill(255, 255, 255)
-    text(`X: ${ForestMTrigger}, Y: ${Spawn}`, 20, 30)
-    pop()
-
-    push()
-    fill(255, 255, 255)
-    text(`X: ${Wait}, Y: ${Room}`, 20, 60)
-    pop()
-
     //if the game is laging tell the the player its lagging and how to fix it
     if (fps <= 25) {
         push()
@@ -256,6 +244,11 @@ function draw() {
         text("Your game is laging, this is probably because your browser doesnt have graphics acceleration on. Go to settings and turn this on. Sorry :(", 0, 20, 900)
         pop()
     }
+push()
+    fill(0)
+textSize(16)
+text(`X: ${mouseX}, Y: ${mouseY}`, 20, 30)
+pop()
 }
 
 
@@ -423,7 +416,7 @@ function WalkingSoundAnimation() {
         CurrentFrame = 0
     }
 }
-//players music
+//plays music
 function Music() {
     //when the player exits the menu add 1 to a trigger
     if (Menu === 0) {
@@ -542,10 +535,10 @@ function RoadRoom() {
         TP++
         //teleport player to specific location and constrain movement so they cant teleport away
         if (TP === 1) {
-            push()
-            P.X = 75
-            P.Y = 450
-            pop()
+        push()
+        P.X = 75
+        P.Y = 450
+        pop()
         }
         push()
         P.X = constrain(P.X, 10, 800)
@@ -556,9 +549,6 @@ function RoadRoom() {
         push()
         tint(150)
         image(RoadI, 450, 350, 300, 1000)
-        //noStroke()
-        ////fill(130, 127, 127)
-        ////rect(300, 0, 300, 900,)
         pop()
 
         //trees
@@ -568,7 +558,7 @@ function RoadRoom() {
         image(TreeI, 700, 300, 128, 128)
         image(TreeI, 150, 700, 128, 128)
         pop()
-        //car
+        //spawns a car that moves downwards to run over the player
         if (P.X > 450) {
             push()
             tint(150)
@@ -600,7 +590,7 @@ function EscapeRoom() {
             pop()
         }
         push()
-        P.X = constrain(P.X, 10, 800)
+        P.X = constrain(P.X, 350, 550)
         P.Y = constrain(P.Y, 10, 800)
         pop()
         //spawns menu
@@ -609,13 +599,24 @@ function EscapeRoom() {
         }
         //trees
         push()
-        image(TreeI, 100, 200, 128, 128)
-        image(TreeI, 200, 600, 128, 128)
-        image(TreeI, 420, 840, 128, 128)
-        image(TreeI, 300, 800, 128, 128)
-        image(TreeI, 800, 100, 128, 128)
-        image(TreeI, 700, 300, 128, 128)
-        image(TreeI, 150, 700, 128, 128)
+        //right side
+        image(TreeI, 650, 100, 128, 128)
+        image(TreeI, 650, 200, 128, 128)
+        image(TreeI, 650, 300, 128, 128)
+        image(TreeI, 650, 400, 128, 128)
+        image(TreeI, 650, 500, 128, 128)
+        image(TreeI, 650, 600, 128, 128)
+        image(TreeI, 650, 700, 128, 128)
+        image(TreeI, 650, 800, 128, 128)
+        //left side
+        image(TreeI, 250, 100, 128, 128)
+        image(TreeI, 250, 200, 128, 128)
+        image(TreeI, 250, 300, 128, 128)
+        image(TreeI, 250, 400, 128, 128)
+        image(TreeI, 250, 500, 128, 128)
+        image(TreeI, 250, 600, 128, 128)
+        image(TreeI, 250, 700, 128, 128)
+        image(TreeI, 250, 800, 128, 128)
         pop()
     }
 }
@@ -630,6 +631,7 @@ function BunkerRoom() {
         MetalWalk = true
         MoveSpeed = 0.7
     }
+    //plays a door open sfx and changes the room to the first bunker room that only triggers once
     if (DoorOpenTrigger === 1) {
         DoorOpen.play()
         Room = 3
@@ -751,7 +753,7 @@ function TitleScreen() {
         text("You Wake up alone in the middle of a cold dark forest with no idea how you got there.\n\n Try to find your way out before somthing else finds you\n\n Press SPACE to continue, WASD to move and Mouse to interact", 10, 200, 900)
         pop()
     }
-    //changes to actuall game
+    //changes to actuall game when space bar is pressed
     if (keyIsDown(" ") === true && Menu === 1) {
         Menu = 0
     }
@@ -1117,6 +1119,7 @@ function KeyDialogue() {
 
 //displays the Bunker and its dialogue
 function BunkerSpawn() {
+    //if the player has the key
     if (Speaker === 7 && KeyInv === true) {
         EnterBunker = true
         push()
@@ -1134,7 +1137,7 @@ function BunkerSpawn() {
         text(CurrentLine, 360, 470, 180)
         pop()
     }
-
+    //if the player does not have the key
     if (Speaker === 7 && KeyInv === false) {
         push()
         //sets the CurrentLine to the Left letter Dialogue controlled by the DialogueIndex and sets MakeLength to the length of the text array
