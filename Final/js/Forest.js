@@ -5,7 +5,6 @@
  You wake up in a dark forest with no idea where you are. Meet other's and try to find a way out of the forest before you become lost forever.
  * 
  * 
- * The player is lost in a forest and everytime they go off screen another set of trees spawn (even if they go backwards so they are trully lost) there are also npcs and 1 can tell them how to escape (go in specific direction up down down down left right) or if you go through too many rooms you get to a road and get run over. and there is also a secret 1% room where you get jumpscared by cristians face and a pitched down version of his scream
  */
 
 "use strict";
@@ -100,7 +99,7 @@ let LittleGuy = 1
 let DialogueIndex = 0
 let CurrentLine = false
 let LittleGuyText = ['Hmmm, it looks like your lost.', "I would help you but.", "...", "I dont feel like it."]
-let KeyText = ['You picked up a key, maybe it opens somthing (Press K to view item in inventory)']
+let KeyText = ['You picked up a key, maybe it opens somthing']
 let NoteLeft = ['You Found the left side of a note (Press I to view Item in inventory)']
 let NoteRight = ['You Found the Right side of a note (Press I to view Item in inventory)']
 let BunkerClosed = ['You Found a locked bunker door, maybe you need a key to open it']
@@ -224,7 +223,6 @@ function draw() {
         KeyDialogue()
         BunkerSpawn()
         Inventory()
-        //OverLappingCheck() //idk how to fix this
         NewForest()
         RemoveTrees()
         PermRemoveTrees()
@@ -233,7 +231,6 @@ function draw() {
         image(Vignette, 0, 0, 9000, 1800)
         pop()
     }
-    Room = 2
     //saves the fps
     fps = frameRate()
     //if the game is laging tell the the player its lagging and how to fix it
@@ -244,11 +241,6 @@ function draw() {
         text("Your game is laging, this is probably because your browser doesnt have graphics acceleration on. Go to settings and turn this on. Sorry :(", 0, 20, 900)
         pop()
     }
-push()
-    fill(0)
-textSize(16)
-text(`X: ${mouseX}, Y: ${mouseY}`, 20, 30)
-pop()
 }
 
 
@@ -464,24 +456,6 @@ function CreateForest() {
     let Tree = GrowTree()
     Trees.push(Tree)
 }
-//idk how to fix this
-function OverLappingCheck() {
-    for (let TreeD of Trees) {
-        Other = Trees[CurrentTrees]
-        d = dist(TreeD.x, TreeD.y, Other.x, Other.y)
-        if (d < 100) {
-            OverLapping = true;
-            break; // Stop checking early since we already found a collision
-        }
-        if (OverLapping === true) {
-            let index = Trees.indexOf(TreeD)
-            Trees.splice(index, CurrentTrees)
-        }
-        if (!OverLapping && Room === 0 && CurrentTrees <= MaxTrees) {
-            NewForest()
-        }
-    }
-}
 
 //if the Room is set to forest and the max number of trees hasnt been met set newroom to 0, create a tree, and add 1 to currentTrees
 function NewForest() {
@@ -684,6 +658,10 @@ function BunkerRoom() {
         CustomBackground = Bunker5
         TP++
         Room = 5
+        push()
+        fill(0)
+        square(350,450,150 )
+        pop()
         if (TP === 1) {
             push()
             P.X = 450
@@ -795,7 +773,7 @@ function TitleScreen() {
         push()
         textSize(40)
         fill(255, 255, 255)
-        text("After exploring the bunker you find a room with... somthing but before you can see what it is you were knocked, were you wake up next... I can't tell you", 10, 200, 900)
+        text("After exploring the bunker you find a room with... somthing... but before you could get a closer look you were knocked, were you wake up next... I can't tell you", 10, 200, 900)
         pop()
         } 
     }
@@ -898,7 +876,7 @@ function SpawnStuff() {
         pop()
     }
     //if  Spawn is between 24 and 26 spawn the key to the bunker
-    if (Spawn >= 24 && Spawn <= 26 && KeyInv === 0) {
+    if (Spawn >= 24 && Spawn <= 26 && KeyInv === false) {
         push()
         image(KeyI, SpawnL.X, SpawnL.Y, 50, 50)
         pop()
