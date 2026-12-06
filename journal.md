@@ -13,7 +13,7 @@
 - [October 25 2026](#october-25-2026)
 - [November 1 2026](#november-1-2026)
 
-            The Forest
+### The Forest
 - [November 16 2026](#november-16-2026)
 - [November 24 2026](#november-24-2026)
 - [December 1 2026](#december-1-2026)
