@@ -180,7 +180,7 @@ async function setup() {
     
 }
 /**
- * loads a background set tp whatever custombaclground is and tints it to be darker
+ * loads a background set to whatever custombaclground is and tints it to be darker
 */
 function draw() {
     background(0,0,0)
@@ -208,7 +208,7 @@ function draw() {
     }
     //all the menu screens
     TitleScreen()
-    //as long as the player isnt in a menu render the world
+    //as long as the player isnt in a menu render the world (above the player)
     if (Menu === 0) {
         Interact()
         SpawnStuff()
@@ -265,7 +265,7 @@ function DrawPlayer(P) {
                                                             Player + muscic/sounds
 */
 
-//allows the user to move via wasd
+//allows the user to move via WASD
 function MovePlayer(P) {
     if (keyIsDown("a") === true || keyIsDown("A") === true) {
         P.X -= MoveSpeed
@@ -287,6 +287,7 @@ function MovePlayer(P) {
 
 //if the user is moving rotates the sprite to face the direction they are facing
 function ChangeDirection() {
+    //Diagonal movment
     if (keyIsDown("w") === true && keyIsDown("a") === true) {
         push()
         P.R = 315
@@ -332,7 +333,7 @@ function ChangeDirection() {
         P.R = 45
         pop()
     }
-
+    //non-diagonal movement
     else if (keyIsDown("w") || keyIsDown("W")) {
         P.R = 0
     }
@@ -349,7 +350,7 @@ function ChangeDirection() {
     else { P.R = 0 }
 
 }
-//everytime the player goes off screen teleport them back on the opposite side and add 1 to the Rooms counter
+//everytime the player goes off screen teleport them back on the opposite side and add 1 to the Rooms counter and attempt to spawn an item
 function ChangeRoom() {
     if (P.X <= 0) {
         P.X += 900
@@ -414,10 +415,7 @@ function Music() {
     if (Menu === 0) {
         ForestMTrigger++
     }
-    //if the player enters the bunker add 1 to a trigger
-    if (EnterBunker === true) {
-        BunkerMTrigger++
-    }
+
     //when the forestM trigger is 1 and the player hasnt entered the bunker play the forest sound
     if (ForestMTrigger === 1 && BunkerMTrigger === 0) {
         ForestM.play()
@@ -514,6 +512,7 @@ function RoadRoom() {
         P.Y = 450
         pop()
         }
+        //constrains the players movement
         push()
         P.X = constrain(P.X, 10, 800)
         P.Y = constrain(P.Y, 10, 800)
@@ -551,6 +550,7 @@ function RoadRoom() {
     }
 }
 
+//when the player uses the letters to find the correct path set room to escape room
 function EscapeRoom() {
     if (Room === 2) {
         TP++
@@ -563,6 +563,7 @@ function EscapeRoom() {
             P.Y = 850
             pop()
         }
+        //constrains player movement
         push()
         P.X = constrain(P.X, 350, 550)
         P.Y = constrain(P.Y, 10, 800)
@@ -594,9 +595,9 @@ function EscapeRoom() {
         pop()
     }
 }
-
+//when the player uses the key on the bunker set room the the bunker rooms
 function BunkerRoom() {
-    //if the finished the dialogue where they find the bunker with the key let them into the bunker and plays a sound adn slows the player
+    //if the finished the dialogue where they find the bunker with the key let them into the bunker and plays a sound/music and slows the player
     if (EnterBunker === true && Speaker === 0) {
         SpawnItem = false
         Spawn = false
@@ -604,6 +605,7 @@ function BunkerRoom() {
         GrassWalk = false
         MetalWalk = true
         MoveSpeed = 0.7
+        BunkerMTrigger++
     }
     //plays a door open sfx and changes the room to the first bunker room that only triggers once
     if (DoorOpenTrigger === 1) {
@@ -621,6 +623,7 @@ function BunkerRoom() {
             P.Y = 750
             pop()
         }
+        //constrains player movement
         push()
         P.X = constrain(P.X, 350, 500)
         P.Y = constrain(P.Y, 500, 850)
@@ -642,6 +645,7 @@ function BunkerRoom() {
             P.Y = 750
             pop()
         }
+        //constrains player movement
         push()
         P.X = constrain(P.X, 350, 600)
         P.Y = constrain(P.Y, 200, 850)
@@ -658,6 +662,7 @@ function BunkerRoom() {
         CustomBackground = Bunker5
         TP++
         Room = 5
+        //creepy censor square
         push()
         fill(0)
         square(350,450,150 )
@@ -668,6 +673,11 @@ function BunkerRoom() {
             P.Y = 850
             pop()
         }
+        //constrains player movement
+        push()
+        P.X = constrain(P.X, 350, 500)
+        P.Y = constrain(P.Y, 500, 850)
+        pop()
         //when the player reaches the end play a sfx and set the menu to 3
         if (P.Y < 600) {
             HitTrigger++
@@ -731,7 +741,7 @@ function TitleScreen() {
         text("You Wake up alone in the middle of a cold dark forest with no idea how you got there.\n\n Try to find your way out before somthing else finds you\n\n Press SPACE to continue, WASD to move and Mouse to interact", 10, 200, 900)
         pop()
     }
-    //changes to actuall game when space bar is pressed
+    //changes to actual game when space bar is pressed
     if (keyIsDown(" ") === true && Menu === 1) {
         Menu = 0
     }
